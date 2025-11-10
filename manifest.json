@@ -1,0 +1,16 @@
+
+{
+  "short_name": "F.U.R.G PR",
+  "name": "F.U.R.G Public Relations LLC",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#3D5941",
+  "background_color": "#F5F0E1"
+}

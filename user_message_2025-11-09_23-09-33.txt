@@ -1,0 +1,897 @@
+heres the code can you structure files for buildimport React, { useState } from 'react';
+import { Phone, Mail, MapPin, Menu, X, Target, Shield, AlertCircle, FileText, Users, MessageSquare, Globe, Share2, ChevronRight, Check } from 'lucide-react';
+
+const App = () => {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    service: '',
+    message: ''
+  });
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const navigation = [
+    { name: 'Home', id: 'home' },
+    { name: 'About', id: 'about' },
+    { name: 'Services', id: 'services' },
+    { name: 'Why PR', id: 'why-pr' },
+    { name: 'Contact', id: 'contact' }
+  ];
+
+  const services = [
+    {
+      icon: <MessageSquare className="w-8 h-8" />,
+      title: 'Strategic Communications',
+      description: 'Tailored messaging strategies, brand positioning, and audience targeting to elevate your presence.'
+    },
+    {
+      icon: <Target className="w-8 h-8" />,
+      title: 'Resource Support',
+      description: 'Professional and personal solutions with groundbreaking resources and ongoing guidance.'
+    },
+    {
+      icon: <FileText className="w-8 h-8" />,
+      title: 'Media Relations',
+      description: 'Press release creation and distribution, media outreach, and journalist relationships.'
+    },
+    {
+      icon: <Users className="w-8 h-8" />,
+      title: 'Community Relations',
+      description: 'Public engagement, community partnerships, and event coordination for lasting impact.'
+    },
+    {
+      icon: <Share2 className="w-8 h-8" />,
+      title: 'Internal Communications',
+      description: 'Employee engagement, organizational messaging, and culture building from within.'
+    },
+    {
+      icon: <AlertCircle className="w-8 h-8" />,
+      title: 'Crisis Communications',
+      description: 'Crisis management planning, rapid response strategies, and reputation protection.'
+    },
+    {
+      icon: <Shield className="w-8 h-8" />,
+      title: 'Public Affairs',
+      description: 'Government relations, policy advocacy, and strategic stakeholder engagement.'
+    },
+    {
+      icon: <Globe className="w-8 h-8" />,
+      title: 'Online & Social Media',
+      description: 'Social media strategy, content creation, and digital reputation management.'
+    }
+  ];
+
+  const handleFormChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    setFormSubmitted(true);
+    setTimeout(() => {
+      setFormSubmitted(false);
+      setFormData({ name: '', email: '', phone: '', company: '', service: '', message: '' });
+    }, 3000);
+  };
+
+  const Header = () => (
+    <header className="bg-[#F5F0E1] border-b-2 border-[#B8956A] sticky top-0 z-50 shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center py-4">
+          <div className="flex items-center space-x-3">
+            <div className="w-12 h-12 bg-[#3D5941] rounded-full flex items-center justify-center">
+              <span className="text-[#B8956A] text-2xl font-bold">🦚</span>
+            </div>
+            <div>
+              <h1 className="text-xl font-serif font-bold text-[#3D5941]">F.U.R.G Public Relations LLC</h1>
+              <p className="text-xs text-[#4A6741]">Hammond, Louisiana</p>
+            </div>
+          </div>
+          
+          <nav className="hidden md:flex space-x-8">
+            {navigation.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setCurrentPage(item.id)}
+                className={`text-sm font-medium transition-colors ${
+                  currentPage === item.id
+                    ? 'text-[#3D5941] border-b-2 border-[#B8956A]'
+                    : 'text-[#4A6741] hover:text-[#3D5941]'
+                }`}
+              >
+                {item.name}
+              </button>
+            ))}
+          </nav>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden text-[#3D5941]"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#E8DCC4] border-t border-[#B8956A]">
+          <div className="px-4 py-4 space-y-3">
+            {navigation.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => {
+                  setCurrentPage(item.id);
+                  setMobileMenuOpen(false);
+                }}
+                className={`block w-full text-left px-3 py-2 rounded ${
+                  currentPage === item.id
+                    ? 'bg-[#3D5941] text-[#F5F0E1]'
+                    : 'text-[#3D5941] hover:bg-[#F5F0E1]'
+                }`}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+
+  const HomePage = () => (
+    <div className="bg-[#F5F0E1]">
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-[#3D5941] to-[#4A6741] text-[#F5F0E1] py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <div className="inline-block mb-4">
+              <div className="text-[#B8956A] text-6xl mb-2">✦</div>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">
+              Let Us Tell Your Story
+            </h1>
+            <p className="text-xl md:text-2xl text-[#E8DCC4] mb-8">
+              Faith-Based Public Relations | Building Brands with Integrity
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button
+                onClick={() => setCurrentPage('services')}
+                className="px-8 py-3 bg-[#B8956A] text-[#F5F0E1] rounded-lg font-semibold hover:bg-[#A07D5A] transition-colors"
+              >
+                Our Services
+              </button>
+              <button
+                onClick={() => setCurrentPage('contact')}
+                className="px-8 py-3 bg-transparent border-2 border-[#B8956A] text-[#E8DCC4] rounded-lg font-semibold hover:bg-[#B8956A] hover:text-[#F5F0E1] transition-colors"
+              >
+                Schedule Consultation
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-16 bg-[#F5F0E1]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="text-[#B8956A] text-3xl mb-4">✦</div>
+            <h2 className="text-4xl font-serif font-bold text-[#3D5941] mb-6">
+              Faith-Based Excellence
+            </h2>
+            <p className="text-lg text-[#4A6741] max-w-3xl mx-auto leading-relaxed">
+              F.U.R.G is a faith-based public relations organization built on the Word of God, 
+              following the 'Follow Me' principles. Our mission is to maintain a positive public 
+              and private image for individuals, small companies, and organizations while bringing 
+              your brand to life with integrity and purpose.
+            </p>
+          </div>
+          <div className="text-center">
+            <p className="text-2xl font-serif text-[#3D5941] italic">
+              "Tell the Story" - Bringing Individuality, Company, and Organizational Brands to Life
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Overview */}
+      <section className="py-16 bg-[#E8DCC4]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-serif font-bold text-[#3D5941] mb-4">
+              Our Services
+            </h2>
+            <p className="text-lg text-[#4A6741]">
+              Comprehensive public relations solutions tailored to your needs
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {services.map((service, index) => (
+              <div
+                key={index}
+                className="bg-[#F5F0E1] p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border border-[#B8956A]"
+              >
+                <div className="text-[#3D5941] mb-4">{service.icon}</div>
+                <h3 className="text-lg font-bold text-[#3D5941] mb-2">
+                  {service.title}
+                </h3>
+                <p className="text-sm text-[#4A6741]">{service.description}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <button
+              onClick={() => setCurrentPage('services')}
+              className="px-8 py-3 bg-[#3D5941] text-[#F5F0E1] rounded-lg font-semibold hover:bg-[#4A6741] transition-colors inline-flex items-center gap-2"
+            >
+              View All Services <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose F.U.R.G */}
+      <section className="py-16 bg-[#F5F0E1]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-serif font-bold text-[#3D5941] mb-6">
+              Why Choose F.U.R.G?
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-[#3D5941] rounded-full flex items-center justify-center mx-auto mb-4">
+                <Target className="text-[#B8956A] w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-bold text-[#3D5941] mb-2">Target Audience Identification</h3>
+              <p className="text-[#4A6741]">We identify and tailor messages to reach the right people</p>
+            </div>
+            <div className="text-center">
+              <div className="w-16 h-16 bg-[#3D5941] rounded-full flex items-center justify-center mx-auto mb-4">
+                <Shield className="text-[#B8956A] w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-bold text-[#3D5941] mb-2">Reputation Management</h3>
+              <p className="text-[#4A6741]">Building and maintaining strong, positive reputations</p>
+            </div>
+            <div className="text-center">
+              <div className="w-16 h-16 bg-[#3D5941] rounded-full flex items-center justify-center mx-auto mb-4">
+                <AlertCircle className="text-[#B8956A] w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-bold text-[#3D5941] mb-2">Crisis Communication</h3>
+              <p className="text-[#4A6741]">Protecting your image when it matters most</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-16 bg-gradient-to-r from-[#3D5941] to-[#4A6741] text-[#F5F0E1]">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6">
+            We want to manage 'your story' by allowing us to 'tell the story'!
+          </h2>
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="px-10 py-4 bg-[#B8956A] text-[#F5F0E1] rounded-lg font-semibold text-lg hover:bg-[#A07D5A] transition-colors"
+          >
+            Get Started Today
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+
+  const AboutPage = () => (
+    <div className="bg-[#F5F0E1] py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <div className="text-[#B8956A] text-3xl mb-4">✦</div>
+          <h1 className="text-5xl font-serif font-bold text-[#3D5941] mb-4">About F.U.R.G</h1>
+          <p className="text-xl text-[#4A6741]">Faith, Integrity, Excellence</p>
+        </div>
+
+        {/* Our Story */}
+        <section className="mb-16 bg-[#E8DCC4] rounded-lg p-8 shadow-lg">
+          <h2 className="text-3xl font-serif font-bold text-[#3D5941] mb-6">Our Story</h2>
+          <p className="text-lg text-[#4A6741] leading-relaxed mb-4">
+            F.U.R.G Public Relations LLC was founded on a faith-based foundation, rooted in the 
+            'Follow Me' principles from the Word of God. We believe that integrity and character 
+            are the cornerstones of effective public relations.
+          </p>
+          <p className="text-lg text-[#4A6741] leading-relaxed">
+            Our commitment is to serve individuals, companies, and organizations with the highest 
+            standards of professionalism while maintaining our core values of faith, creativity, 
+            and teamwork.
+          </p>
+        </section>
+
+        {/* Mission & Vision */}
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          <div className="bg-[#F5F0E1] border-2 border-[#B8956A] rounded-lg p-8">
+            <h2 className="text-2xl font-serif font-bold text-[#3D5941] mb-4">Our Mission</h2>
+            <ul className="space-y-3 text-[#4A6741]">
+              <li className="flex items-start gap-2">
+                <Check className="w-5 h-5 text-[#3D5941] flex-shrink-0 mt-1" />
+                <span>Maintain positive public and private image for our clients</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-5 h-5 text-[#3D5941] flex-shrink-0 mt-1" />
+                <span>Utilize innovative communications, technology, and methods</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-5 h-5 text-[#3D5941] flex-shrink-0 mt-1" />
+                <span>Establish foundation for long-term success</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-[#F5F0E1] border-2 border-[#B8956A] rounded-lg p-8">
+            <h2 className="text-2xl font-serif font-bold text-[#3D5941] mb-4">Our Vision</h2>
+            <ul className="space-y-3 text-[#4A6741]">
+              <li className="flex items-start gap-2">
+                <Check className="w-5 h-5 text-[#3D5941] flex-shrink-0 mt-1" />
+                <span>Maintain positive public opinion through excellence</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-5 h-5 text-[#3D5941] flex-shrink-0 mt-1" />
+                <span>Sustain culture that values Faith, Individuality, and Creativity</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-5 h-5 text-[#3D5941] flex-shrink-0 mt-1" />
+                <span>Build lasting partnerships through teamwork and integrity</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Meet Wendy */}
+        <section className="bg-gradient-to-br from-[#3D5941] to-[#4A6741] rounded-lg p-8 md:p-12 shadow-xl text-[#F5F0E1]">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-serif font-bold mb-4">Meet Wendy M. Johnson</h2>
+            <p className="text-[#E8DCC4] text-lg">Owner & Founder</p>
+          </div>
+          
+          <div className="max-w-3xl mx-auto">
+            <p className="text-lg text-[#E8DCC4] leading-relaxed mb-6">
+              Wendy M. Johnson is the visionary founder of F.U.R.G Public Relations LLC, bringing 
+              a unique blend of faith-based principles and professional excellence to the field of 
+              public relations. With a commitment to integrity and a passion for telling compelling 
+              stories, Wendy has established F.U.R.G as a trusted partner for individuals and 
+              organizations seeking to build and maintain their public image.
+            </p>
+            <p className="text-lg text-[#E8DCC4] leading-relaxed mb-8">
+              Based in Hammond, Louisiana, Wendy leads F.U.R.G as a State of Louisiana certified 
+              LLC, serving clients with dedication, creativity, and unwavering commitment to excellence.
+            </p>
+            
+            <div className="bg-[#F5F0E1] rounded-lg p-6 text-[#3D5941]">
+              <h3 className="font-bold text-xl mb-4">Contact Wendy</h3>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 text-[#B8956A]" />
+                  <a href="tel:9852159395" className="hover:text-[#B8956A] transition-colors">
+                    985-215-9395
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="w-5 h-5 text-[#B8956A]" />
+                  <a href="mailto:wendymjohnson10@gmail.com" className="hover:text-[#B8956A] transition-colors">
+                    wendymjohnson10@gmail.com
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-5 h-5 text-[#B8956A]" />
+                  <span>Hammond, Louisiana</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Certification Badge */}
+        <div className="mt-12 text-center">
+          <div className="inline-block bg-[#E8DCC4] border-2 border-[#B8956A] rounded-lg px-6 py-4">
+            <p className="text-[#3D5941] font-semibold">
+              🏛️ State of Louisiana LLC Certified
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const ServicesPage = () => (
+    <div className="bg-[#F5F0E1] py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <div className="text-[#B8956A] text-3xl mb-4">✦</div>
+          <h1 className="text-5xl font-serif font-bold text-[#3D5941] mb-4">Our Services</h1>
+          <p className="text-xl text-[#4A6741] max-w-3xl mx-auto">
+            Comprehensive public relations solutions designed to elevate your brand and protect your reputation
+          </p>
+        </div>
+
+        <div className="space-y-8">
+          {services.map((service, index) => (
+            <div
+              key={index}
+              className="bg-[#E8DCC4] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
+            >
+              <div className="p-8 md:flex md:items-start md:gap-8">
+                <div className="flex-shrink-0 mb-4 md:mb-0">
+                  <div className="w-16 h-16 bg-[#3D5941] rounded-full flex items-center justify-center">
+                    <div className="text-[#B8956A]">{service.icon}</div>
+                  </div>
+                </div>
+                <div className="flex-grow">
+                  <h3 className="text-2xl font-serif font-bold text-[#3D5941] mb-3">
+                    {service.title}
+                  </h3>
+                  <p className="text-lg text-[#4A6741] mb-4 leading-relaxed">
+                    {service.description}
+                  </p>
+                  <button
+                    onClick={() => setCurrentPage('contact')}
+                    className="text-[#3D5941] font-semibold hover:text-[#B8956A] transition-colors inline-flex items-center gap-2"
+                  >
+                    Get Started <ChevronRight size={18} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 text-center bg-gradient-to-r from-[#3D5941] to-[#4A6741] rounded-lg p-12 text-[#F5F0E1]">
+          <h2 className="text-3xl font-serif font-bold mb-4">Ready to Get Started?</h2>
+          <p className="text-xl text-[#E8DCC4] mb-8">
+            Let's work together to tell your story with integrity and impact
+          </p>
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="px-10 py-4 bg-[#B8956A] text-[#F5F0E1] rounded-lg font-semibold text-lg hover:bg-[#A07D5A] transition-colors"
+          >
+            Schedule a Consultation
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const WhyPRPage = () => (
+    <div className="bg-[#F5F0E1] py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <div className="text-[#B8956A] text-3xl mb-4">✦</div>
+          <h1 className="text-5xl font-serif font-bold text-[#3D5941] mb-4">Why Public Relations?</h1>
+          <p className="text-xl text-[#4A6741]">Understanding the Power of Perception</p>
+        </div>
+
+        {/* What is PR */}
+        <section className="mb-16 bg-[#E8DCC4] rounded-lg p-8 shadow-lg">
+          <h2 className="text-3xl font-serif font-bold text-[#3D5941] mb-6">What is Public Relations?</h2>
+          <p className="text-lg text-[#4A6741] leading-relaxed mb-4">
+            Public relations is the strategic practice of managing how people perceive a brand, 
+            company, or person. It involves creating and delivering messages to inform and persuade 
+            audiences while building mutually beneficial relationships.
+          </p>
+          <p className="text-lg text-[#4A6741] leading-relaxed">
+            At its core, public relations is about storytelling—crafting and sharing narratives 
+            that resonate with your audience and support your goals.
+          </p>
+        </section>
+
+        {/* Key Aspects */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-serif font-bold text-[#3D5941] mb-8 text-center">
+            Key Aspects of Public Relations
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="bg-[#F5F0E1] border-2 border-[#B8956A] rounded-lg p-6">
+              <div className="w-12 h-12 bg-[#3D5941] rounded-full flex items-center justify-center mb-4">
+                <Target className="w-6 h-6 text-[#B8956A]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#3D5941] mb-3">Target Audience</h3>
+              <p className="text-[#4A6741]">
+                Identifying and tailoring messages to reach the right people at the right time 
+                with the right message.
+              </p>
+            </div>
+
+            <div className="bg-[#F5F0E1] border-2 border-[#B8956A] rounded-lg p-6">
+              <div className="w-12 h-12 bg-[#3D5941] rounded-full flex items-center justify-center mb-4">
+                <Shield className="w-6 h-6 text-[#B8956A]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#3D5941] mb-3">Reputation Management</h3>
+              <p className="text-[#4A6741]">
+                Developing and maintaining a strong, positive reputation through consistent 
+                messaging and authentic engagement.
+              </p>
+            </div>
+
+            <div className="bg-[#F5F0E1] border-2 border-[#B8956A] rounded-lg p-6">
+              <div className="w-12 h-12 bg-[#3D5941] rounded-full flex items-center justify-center mb-4">
+                <AlertCircle className="w-6 h-6 text-[#B8956A]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#3D5941] mb-3">Crisis Communication</h3>
+              <p className="text-[#4A6741]">
+                Protecting your image and preventing damage during challenging times with 
+                strategic crisis management.
+              </p>
+            </div>
+
+            <div className="bg-[#F5F0E1] border-2 border-[#B8956A] rounded-lg p-6">
+              <div className="w-12 h-12 bg-[#3D5941] rounded-full flex items-center justify-center mb-4">
+                <FileText className="w-6 h-6 text-[#B8956A]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#3D5941] mb-3">Press Releases</h3>
+              <p className="text-[#4A6741]">
+                Sharing your messages effectively through professional press releases and 
+                media distribution.
+              </p>
+            </div>
+
+            <div className="bg-[#F5F0E1] border-2 border-[#B8956A] rounded-lg p-6">
+              <div className="w-12 h-12 bg-[#3D5941] rounded-full flex items-center justify-center mb-4">
+                <Users className="w-6 h-6 text-[#B8956A]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#3D5941] mb-3">Community Relations</h3>
+              <p className="text-[#4A6741]">
+                Promoting favorable public relations through meaningful community engagement 
+                and partnerships.
+              </p>
+            </div>
+
+            <div className="bg-[#F5F0E1] border-2 border-[#B8956A] rounded-lg p-6">
+              <div className="w-12 h-12 bg-[#3D5941] rounded-full flex items-center justify-center mb-4">
+                <Globe className="w-6 h-6 text-[#B8956A]" />
+              </div>
+              <h3 className="text-xl font-bold text-[#3D5941] mb-3">Digital Presence</h3>
+              <p className="text-[#4A6741]">
+                Building and maintaining your online reputation through strategic social media 
+                and digital communications.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Why F.U.R.G */}
+        <section className="bg-gradient-to-br from-[#3D5941] to-[#4A6741] rounded-lg p-12 shadow-xl text-[#F5F0E1]">
+          <h2 className="text-3xl font-serif font-bold mb-8 text-center">Why Choose F.U.R.G?</h2>
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div>
+              <h3 className="text-xl font-bold text-[#B8956A] mb-3">Faith-Based Approach</h3>
+              <p className="text-[#E8DCC4]">
+                We integrate timeless principles of integrity, honesty, and service into 
+                everything we do.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-[#B8956A] mb-3">Integrity-Driven</h3>
+              <p className="text-[#E8DCC4]">
+                Our commitment to character and ethical practice ensures your reputation 
+                is in trusted hands.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-[#B8956A] mb-3">Innovative Methods</h3>
+              <p className="text-[#E8DCC4]">
+                We utilize cutting-edge communications, technology, and creative strategies 
+                to achieve results.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-[#B8956A] mb-3">Proven Results</h3>
+              <p className="text-[#E8DCC4]">
+                Our track record speaks for itself—building brands, protecting reputations, 
+                and delivering excellence.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-[#B8956A] mb-3">Personal Attention</h3>
+              <p className="text-[#E8DCC4]">
+                You're not just a client—you're a partner. We invest in understanding your 
+                unique story and goals.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-[#B8956A] mb-3">Long-Term Success</h3>
+              <p className="text-[#E8DCC4]">
+                We don't just solve immediate problems—we build foundations for lasting 
+                success and growth.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <div className="mt-16 text-center">
+          <h2 className="text-3xl font-serif font-bold text-[#3D5941] mb-6">
+            Ready to Transform Your Public Image?
+          </h2>
+          <button
+            onClick={() => setCurrentPage('contact')}
+            className="px-10 py-4 bg-[#3D5941] text-[#F5F0E1] rounded-lg font-semibold text-lg hover:bg-[#4A6741] transition-colors"
+          >
+            Let's Get Started
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const ContactPage = () => (
+    <div className="bg-[#F5F0E1] py-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <div className="text-[#B8956A] text-3xl mb-4">✦</div>
+          <h1 className="text-5xl font-serif font-bold text-[#3D5941] mb-4">Contact Us</h1>
+          <p className="text-xl text-[#4A6741]">Let's Tell Your Story Together</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Contact Information */}
+          <div className="bg-[#E8DCC4] rounded-lg p-8 shadow-lg">
+            <h2 className="text-2xl font-serif font-bold text-[#3D5941] mb-6">Get in Touch</h2>
+            
+            <div className="space-y-6">
+              <div>
+                <h3 className="font-bold text-[#3D5941] mb-2">Owner</h3>
+                <p className="text-[#4A6741]">Wendy M. Johnson</p>
+              </div>
+
+              <div>
+                <h3 className="font-bold text-[#3D5941] mb-2 flex items-center gap-2">
+                  <Phone className="w-5 h-5 text-[#B8956A]" />
+                  Phone
+                </h3>
+                <a 
+                  href="tel:9852159395" 
+                  className="text-[#4A6741] hover:text-[#3D5941] transition-colors text-lg"
+                >
+                  985-215-9395
+                </a>
+              </div>
+
+              <div>
+                <h3 className="font-bold text-[#3D5941] mb-2 flex items-center gap-2">
+                  <Mail className="w-5 h-5 text-[#B8956A]" />
+                  Email
+                </h3>
+                <a 
+                  href="mailto:wendymjohnson10@gmail.com" 
+                  className="text-[#4A6741] hover:text-[#3D5941] transition-colors break-all"
+                >
+                  wendymjohnson10@gmail.com
+                </a>
+              </div>
+
+              <div>
+                <h3 className="font-bold text-[#3D5941] mb-2 flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-[#B8956A]" />
+                  Location
+                </h3>
+                <p className="text-[#4A6741]">Hammond, Louisiana</p>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-8 border-t-2 border-[#B8956A]">
+              <p className="text-[#3D5941] font-semibold text-center">
+                🏛️ State of Louisiana LLC Certified
+              </p>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="bg-[#F5F0E1] border-2 border-[#B8956A] rounded-lg p-8 shadow-lg">
+            <h2 className="text-2xl font-serif font-bold text-[#3D5941] mb-6">Send Us a Message</h2>
+            
+            {formSubmitted ? (
+              <div className="bg-[#3D5941] text-[#F5F0E1] rounded-lg p-6 text-center">
+                <Check className="w-12 h-12 mx-auto mb-4 text-[#B8956A]" />
+                <h3 className="text-xl font-bold mb-2">Thank You!</h3>
+                <p>We've received your message and will be in touch soon.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleFormSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-[#3D5941] font-semibold mb-2">
+                    Name *
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleFormChange}
+                    required
+                    className="w-full px-4 py-2 border-2 border-[#B8956A] rounded-lg focus:outline-none focus:border-[#3D5941] bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[#3D5941] font-semibold mb-2">
+                    Email *
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleFormChange}
+                    required
+                    className="w-full px-4 py-2 border-2 border-[#B8956A] rounded-lg focus:outline-none focus:border-[#3D5941] bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[#3D5941] font-semibold mb-2">
+                    Phone *
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleFormChange}
+                    required
+                    className="w-full px-4 py-2 border-2 border-[#B8956A] rounded-lg focus:outline-none focus:border-[#3D5941] bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[#3D5941] font-semibold mb-2">
+                    Company/Organization
+                  </label>
+                  <input
+                    type="text"
+                    name="company"
+                    value={formData.company}
+                    onChange={handleFormChange}
+                    className="w-full px-4 py-2 border-2 border-[#B8956A] rounded-lg focus:outline-none focus:border-[#3D5941] bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[#3D5941] font-semibold mb-2">
+                    Service Interest *
+                  </label>
+                  <select
+                    name="service"
+                    value={formData.service}
+                    onChange={handleFormChange}
+                    required
+                    className="w-full px-4 py-2 border-2 border-[#B8956A] rounded-lg focus:outline-none focus:border-[#3D5941] bg-white"
+                  >
+                    <option value="">Select a service</option>
+                    {services.map((service, index) => (
+                      <option key={index} value={service.title}>
+                        {service.title}
+                      </option>
+                    ))}
+                    <option value="General Inquiry">General Inquiry</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[#3D5941] font-semibold mb-2">
+                    Message *
+                  </label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleFormChange}
+                    required
+                    rows="4"
+                    className="w-full px-4 py-2 border-2 border-[#B8956A] rounded-lg focus:outline-none focus:border-[#3D5941] bg-white resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full px-6 py-3 bg-[#3D5941] text-[#F5F0E1] rounded-lg font-semibold hover:bg-[#4A6741] transition-colors"
+                >
+                  Let's Tell Your Story
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+
+        {/* Additional CTA */}
+        <div className="mt-16 text-center bg-gradient-to-r from-[#3D5941] to-[#4A6741] rounded-lg p-8 text-[#F5F0E1]">
+          <p className="text-2xl font-serif italic mb-4">
+            "We want to manage 'your story' by allowing us to 'tell the story'!"
+          </p>
+          <p className="text-[#E8DCC4]">
+            Ready to elevate your brand? Contact us today for a consultation.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+
+  const Footer = () => (
+    <footer className="bg-[#3D5941] text-[#F5F0E1] py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h3 className="text-xl font-serif font-bold text-[#B8956A] mb-4">F.U.R.G Public Relations LLC</h3>
+            <p className="text-[#E8DCC4] mb-4">
+              Faith-based public relations built on integrity, excellence, and the power of storytelling.
+            </p>
+            <p className="text-sm text-[#E8DCC4]">
+              🏛️ State of Louisiana LLC Certified
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-serif font-bold text-[#B8956A] mb-4">Quick Links</h3>
+            <div className="space-y-2">
+              {navigation.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    setCurrentPage(item.id);
+                    window.scrollTo(0, 0);
+                  }}
+                  className="block text-[#E8DCC4] hover:text-[#B8956A] transition-colors"
+                >
+                  {item.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-serif font-bold text-[#B8956A] mb-4">Contact</h3>
+            <div className="space-y-3 text-[#E8DCC4]">
+              <p className="flex items-center gap-2">
+                <Phone className="w-4 h-4" />
+                <a href="tel:9852159395" className="hover:text-[#B8956A] transition-colors">
+                  985-215-9395
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail className="w-4 h-4" />
+                <a href="mailto:wendymjohnson10@gmail.com" className="hover:text-[#B8956A] transition-colors break-all">
+                  wendymjohnson10@gmail.com
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <MapPin className="w-4 h-4" />
+                Hammond, Louisiana
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-[#B8956A] pt-8 text-center">
+          <p className="text-[#E8DCC4]">
+            © {new Date().getFullYear()} F.U.R.G Public Relations LLC. All rights reserved.
+          </p>
+          <p className="text-sm text-[#E8DCC4] mt-2">
+            "Let Us Tell Your Story" | Faith-Based Public Relations
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-grow">
+        {currentPage === 'home' && <HomePage />}
+        {currentPage === 'about' && <AboutPage />}
+        {currentPage === 'services' && <ServicesPage />}
+        {currentPage === 'why-pr' && <WhyPRPage />}
+        {currentPage === 'contact' && <ContactPage />}
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default App;
